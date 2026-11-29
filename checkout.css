@@ -1,0 +1,159 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f8f2;
+  padding: 20px;
+  color: #26352a;
+}
+
+.checkout-container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+h1 {
+  text-align: center;
+  color: #159447;
+  margin-bottom: 12px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h3 {
+  margin: 20px 0 12px;
+}
+
+.order-item {
+  background: #f2f9f3;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+#checkoutTotal {
+  color: #159447;
+}
+
+form label {
+  display: block;
+  font-weight: bold;
+  margin: 16px 0 7px;
+}
+
+form input:not([type="radio"]),
+form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5e1d7;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #159447;
+}
+
+form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f5f8f5;
+  padding: 13px;
+  border-radius: 9px;
+  margin-bottom: 9px;
+}
+
+.payment-option input {
+  width: 18px;
+  height: 18px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  background: #159447;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#orderMessage {
+  margin-top: 18px;
+  color: #159447;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .checkout-container {
+    padding: 18px;
+  }
+}
+
+.payment-number {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f0f8f2;
+  border: 1px solid #159447;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.payment-number strong {
+  font-size: 20px;
+  color: #159447;
+  letter-spacing: 1px;
+}
+
+.payment-number button {
+  width: auto;
+  margin: 0;
+  padding: 9px 17px;
+  font-size: 14px;
+}
+
+.payment-instruction {
+  color: #d35400;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+#copyMessage {
+  font-size: 13px;
+  margin-top: 8px;
+}

@@ -1,0 +1,198 @@
+
+/* =================================
+   ReadySabji - Profile CSS
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f7f4;
+  color: #222;
+}
+
+/* Header */
+
+header {
+  background: #16834f;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header p {
+  margin-top: 5px;
+}
+
+/* Profile Container */
+
+.profile-container {
+  background: white;
+  width: calc(100% - 30px);
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+/* Profile Avatar */
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  background: #e5f5eb;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+}
+
+/* Profile Label */
+
+.profile-label {
+  color: #16834f;
+  margin: 8px 0 25px;
+}
+
+/* Profile Information */
+
+.profile-info {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  padding: 15px 5px;
+  border-bottom: 1px solid #eee;
+}
+
+.info-item span {
+  display: block;
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.info-item strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Common Button Style */
+
+button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* My Orders Button */
+
+.orders-btn {
+  display: flex;
+  width: 100%;
+  min-height: 62px;
+  margin-top: 12px;
+  margin-bottom: 0;
+  padding: 15px;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #555;
+  color: #fff;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 18px;
+  font-weight: bold;
+  font-family: inherit;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.orders-btn:hover {
+  background: #444;
+}
+
+.orders-btn:active {
+  transform: scale(0.98);
+}
+
+/* Logout Button */
+
+.logout-btn {
+  background: #dc3545;
+}
+
+.logout-btn:hover {
+  background: #c82333;
+}
+
+/* Home Button */
+
+.back-btn {
+  background: #555;
+}
+
+.back-btn:hover {
+  background: #444;
+}
+
+/* Button Active */
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Profile Message */
+
+#profileMessage {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+  .profile-container {
+    margin: 20px auto;
+    padding: 22px;
+  }
+
+  header {
+    padding: 22px 15px;
+  }
+
+  button,
+  .orders-btn {
+    font-size: 17px;
+  }
+
+}

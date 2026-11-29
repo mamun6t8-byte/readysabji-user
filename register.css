@@ -1,0 +1,128 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Hind Siliguri', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e6f7eb, #f5fff7, #d9f3e1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.register-container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  padding: 35px 30px;
+  border-radius: 24px;
+  box-shadow: 0 15px 45px rgba(20, 100, 50, 0.13);
+  border: 1px solid #e7f4e9;
+}
+
+.register-container h1 {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 800;
+  color: #148447;
+  margin-bottom: 8px;
+}
+
+.register-container h2 {
+  text-align: center;
+  font-size: 23px;
+  color: #263b30;
+  margin-bottom: 28px;
+  font-weight: 700;
+}
+
+.register-container label {
+  display: block;
+  color: #344b3c;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 17px 0 7px;
+}
+
+.register-container input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid #e0e9e2;
+  border-radius: 12px;
+  background: #fafffb;
+  font-size: 15px;
+  font-family: inherit;
+  color: #25392c;
+  outline: none;
+  transition: 0.3s;
+}
+
+.register-container input:focus {
+  border-color: #159653;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(21, 150, 83, 0.10);
+}
+
+.register-container input::placeholder {
+  color: #a4afa7;
+}
+
+.register-container button {
+  width: 100%;
+  height: 54px;
+  margin-top: 27px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #159653, #08713b);
+  color: white;
+  font-size: 18px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(15, 130, 67, 0.22);
+  transition: 0.3s;
+}
+
+.register-container button:active {
+  transform: scale(0.97);
+}
+
+.register-container p {
+  text-align: center;
+  margin-top: 24px;
+  color: #68766c;
+  font-size: 15px;
+}
+
+.register-container a {
+  color: #128347;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-container a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 28px 21px;
+    border-radius: 20px;
+  }
+
+  .register-container h1 {
+    font-size: 30px;
+  }
+
+  .register-container h2 {
+    font-size: 21px;
+  }
+}

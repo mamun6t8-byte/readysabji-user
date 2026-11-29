@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ReadySabji - Checkout</title>
+
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+  <h1>🥬 ReadySabji</h1>
+  <h2>অর্ডার সম্পন্ন করুন</h2>
+
+  <!-- ORDER ITEMS -->
+  <div id="orderItems"></div>
+
+  <h3>
+    মোট মূল্য:
+    <span id="checkoutTotal">0 ৳</span>
+  </h3>
+
+  <!-- CHECKOUT FORM -->
+  <form id="checkoutForm">
+
+    <label>আপনার নাম</label>
+
+    <input
+      type="text"
+      id="customerName"
+      placeholder="আপনার নাম লিখুন"
+      required
+    >
+
+    <label>মোবাইল নম্বর</label>
+
+    <input
+      type="tel"
+      id="customerPhone"
+      pattern="01[0-9]{9}"
+      maxlength="11"
+      placeholder="01XXXXXXXXX"
+      required
+    >
+
+    <label>ডেলিভারি ঠিকানা</label>
+
+    <textarea
+      id="customerAddress"
+      placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন"
+      required
+    ></textarea>
+
+    <!-- PAYMENT METHOD -->
+    <h3>💳 পেমেন্ট পদ্ধতি</h3>
+
+    <label class="payment-option">
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="COD"
+        checked
+      >
+      Cash on Delivery
+    </label>
+
+    <label class="payment-option">
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="bKash"
+      >
+      বিকাশ
+    </label>
+
+    <label class="payment-option">
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="Nagad"
+      >
+      নগদ
+    </label>
+
+    <!-- MOBILE PAYMENT -->
+    <div id="mobilePayment" hidden>
+
+      <h3>📱 Send Money করুন</h3>
+
+      <p>আমাদের Personal Payment Number:</p>
+
+      <div class="payment-number">
+
+        <strong id="paymentNumber">
+          01333179585
+        </strong>
+
+        <button
+          type="button"
+          id="copyNumber"
+        >
+          Copy
+        </button>
+
+      </div>
+
+      <p class="payment-instruction">
+        ⚠️ শুধু Send Money প্রযোজ্য।
+        Cash Out করবেন না।
+      </p>
+
+      <label>Transaction ID দিন</label>
+
+      <input
+        type="text"
+        id="transactionId"
+        placeholder="আপনার Transaction ID লিখুন"
+      >
+
+      <p id="copyMessage"></p>
+
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="submit">
+      অর্ডার নিশ্চিত করুন
+    </button>
+
+  </form>
+
+  <p id="orderMessage"></p>
+
+</div>
+
+<!-- CHECKOUT JS -->
+<script type="module" src="js/checkout.js"></script>
+
+</body>
+</html>

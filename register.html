@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadySabji - Registration</title>
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+  <div class="register-container">
+    <h1>🥬 ReadySabji</h1>
+    <h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+
+    <form id="registerForm">
+
+      <label>আপনার নাম</label>
+      <input type="text" id="name"
+        placeholder="আপনার সম্পূর্ণ নাম" required>
+
+      <label>মোবাইল নম্বর</label>
+      <input type="tel" id="phone"
+        placeholder="01XXXXXXXXX"
+        pattern="01[0-9]{9}" required>
+
+      <label>Gmail Address</label>
+      <input type="email" id="email"
+        placeholder="example@gmail.com" required>
+
+      <label>পাসওয়ার্ড</label>
+      <input type="password" id="password"
+        placeholder="কমপক্ষে ৬ অক্ষর" minlength="6" required>
+
+      <button type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+
+    </form>
+
+    <p>আগে অ্যাকাউন্ট আছে?
+      <a href="login.html">Login করুন</a>
+    </p>
+  </div>
+
+<script type="module" src="js/register.js"></script>
+
+</body>
+</html>

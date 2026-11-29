@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadySabji - Login</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <div class="login-container">
+
+    <div class="logo">🥬</div>
+    <h1>ReadySabji</h1>
+    <p class="subtitle">আপনার অ্যাকাউন্টে প্রবেশ করুন</p>
+
+    <form id="loginForm">
+
+      <label>মোবাইল নম্বর অথবা Gmail</label>
+      <input
+        type="text"
+        id="loginId"
+        placeholder="মোবাইল / Gmail লিখুন"
+        required
+      >
+
+      <label>পাসওয়ার্ড</label>
+      <div class="password-box">
+        <input
+          type="password"
+          id="password"
+          placeholder="আপনার পাসওয়ার্ড"
+          required
+        >
+        <button type="button" id="togglePassword">দেখুন</button>
+      </div>
+
+      <button type="submit" class="login-btn">
+        Login করুন
+      </button>
+
+    </form>
+
+    <p class="register-link">
+      নতুন User?
+      <a href="register.html">অ্যাকাউন্ট তৈরি করুন</a>
+    </p>
+
+    <p class="footer">🥬 Fresh Vegetables, Fresh Life</p>
+
+  </div>
+
+  <script type="module" src="js/login.js"></script>t  <script type="module" src="js/firebase.js"></script>
+</body>
+</html>

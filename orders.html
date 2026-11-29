@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ReadySabji - আমার অর্ডার</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      background: #f4f8f5;
+      color: #222;
+    }
+
+    header {
+      background: #087b4b;
+      color: white;
+      padding: 25px 15px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    header h2 {
+      margin: 0 0 8px;
+    }
+
+    .back-btn {
+      margin: 18px 0;
+      padding: 11px 18px;
+      background: #087b4b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .order-card {
+      background: white;
+      padding: 17px;
+      margin-bottom: 15px;
+      border-radius: 13px;
+      box-shadow: 0 2px 8px #00000010;
+    }
+
+    .order-card h3 {
+      color: #087b4b;
+      margin-top: 0;
+    }
+
+    .order-card p {
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      background: #fff2cc;
+      color: #8a6200;
+    }
+
+    .details-btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      background: #087b4b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    #ordersList {
+      margin-top: 15px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px 10px;
+      color: #777;
+      background: white;
+      border-radius: 12px;
+    }
+
+    #orderDetails {
+      display: none;
+      background: white;
+      padding: 18px;
+      border-radius: 13px;
+      margin-top: 15px;
+      box-shadow: 0 2px 8px #00000010;
+    }
+
+    #orderDetails h3 {
+      color: #087b4b;
+    }
+
+    .progress {
+      margin: 18px 0;
+      padding: 15px;
+      background: #f4f8f5;
+      border-radius: 10px;
+    }
+
+    .progress-item {
+      padding: 9px 0;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .progress-item.active {
+      color: #087b4b;
+      font-weight: bold;
+    }
+
+    .cancelled {
+      color: #d32f2f;
+      font-weight: bold;
+    }
+
+    .refresh-text {
+      font-size: 12px;
+      color: #777;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>🥬 ReadySabji</h2>
+  <p>📦 আমার অর্ডার</p>
+</header>
+
+<button class="back-btn" id="backBtn">
+  ← ফিরে যান
+</button>
+
+<h3>আমার অর্ডারসমূহ</h3>
+
+<div id="ordersList">
+  <div class="empty">অর্ডার লোড হচ্ছে...</div>
+</div>
+
+<div id="orderDetails"></div>
+
+<script type="module">
+
+import { auth, db } from "./js/firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  collection,
+  query,
+  where,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// =================================
+// ReadySabji User Order Tracking
+// =================================
+
+const ordersList = document.getElementById("ordersList");
+const orderDetails = document.getElementById("orderDetails");
+
+document.getElementById("backBtn").addEventListener("click", () => {
+  location.href = "index.html";
+});
+
+let currentOrders = [];
+let selectedOrderId = null;
+
+// =================================
+// Safe HTML
+// =================================
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// =================================
+// Status Translation
+// =================================
+
+function statusText(status) {
+
+  const statuses = {
+    pending: "🟡 অর্ডার অপেক্ষায়",
+    confirmed: "🔵 অর্ডার গ্রহণ করা হয়েছে",
+    processing: "🟠 পণ্য প্রস্তুত হচ্ছে",
+    shipped: "🚚 ডেলিভারির জন্য পাঠানো হয়েছে",
+    delivered: "🟢 ডেলিভারি সম্পন্ন",
+    cancelled: "🔴 অর্ডার বাতিল"
+  };
+
+  return statuses[String(status || "Pending").toLowerCase()]
+    || "🟡 " + safe(status);
+}
+
+// =================================
+// Date
+// =================================
+
+function dateText(timestamp) {
+
+  if (!timestamp) return "তারিখ পাওয়া যায়নি";
+
+  const date = timestamp.toDate
+    ? timestamp.toDate()
+    : new Date(timestamp);
+
+  if (isNaN(date.getTime())) {
+    return "তারিখ পাওয়া যায়নি";
+  }
+
+  return date.toLocaleString("bn-BD");
+}
+
+// =================================
+// Order Helpers
+// =================================
+
+function getProducts(order) {
+
+  const products =
+    order.items ||
+    order.products ||
+    order.cart ||
+    [];
+
+  return Array.isArray(products) ? products : [];
+}
+
+function getTotal(order) {
+
+  return Number(
+    order.totalAmount ??
+    order.grandTotal ??
+    order.total ??
+    order.totalPrice ??
+    order.amount ??
+    0
+  );
+}
+
+function getStatus(order) {
+  return String(order.status || order.orderStatus || "Pending");
+}
+
+// =================================
+// Order Progress
+// =================================
+
+function showProgress(status) {
+
+  const steps = [
+    ["Pending", "অর্ডার গ্রহণের অপেক্ষায়"],
+    ["Confirmed", "অর্ডার গ্রহণ করা হয়েছে"],
+    ["Processing", "পণ্য প্রস্তুত হচ্ছে"],
+    ["Shipped", "ডেলিভারির জন্য পাঠানো হয়েছে"],
+    ["Delivered", "ডেলিভারি সম্পন্ন"]
+  ];
+
+  const currentIndex = steps.findIndex(
+    step => step[0].toLowerCase() === status.toLowerCase()
+  );
+
+  if (status.toLowerCase() === "cancelled") {
+    return `
+      <p class="cancelled">
+        🔴 এই অর্ডারটি বাতিল করা হয়েছে।
+      </p>
+    `;
+  }
+
+  return `
+    <div class="progress">
+      <h4>📍 অর্ডারের অগ্রগতি</h4>
+
+      ${steps.map((step, index) => `
+        <div class="progress-item ${
+          currentIndex >= index ? "active" : ""
+        }">
+          ${currentIndex >= index ? "✅" : "⚪"}
+          ${step[1]}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+// =================================
+// Order Details
+// =================================
+
+function showDetails(order) {
+
+  selectedOrderId = order.id;
+
+  const products = getProducts(order);
+  const status = getStatus(order);
+
+  orderDetails.style.display = "block";
+
+  orderDetails.innerHTML = `
+
+    <h3>📋 অর্ডারের বিস্তারিত</h3>
+
+    <p><b>অর্ডার আইডি:</b> ${safe(order.id)}</p>
+
+    <p><b>মোট টাকা:</b> ৳${getTotal(order)}</p>
+
+    <p><b>তারিখ:</b> ${safe(dateText(order.createdAt))}</p>
+
+    <hr>
+
+    <h4>🥬 অর্ডার করা পণ্য</h4>
+
+    ${
+      products.length
+      ? products.map(item => `
+        <p>
+          ${safe(item.name || item.title || item.productName || "পণ্য")}
+          — পরিমাণ: ${safe(item.quantity ?? item.qty ?? 0)}
+          — দাম: ৳${safe(item.price ?? 0)}
+        </p>
+      `).join("")
+      : "<p>পণ্যের বিস্তারিত পাওয়া যায়নি।</p>"
+    }
+
+    <hr>
+
+    <h4>বর্তমান অবস্থা</h4>
+
+    <span class="status">${statusText(status)}</span>
+
+    ${showProgress(status)}
+
+  `;
+
+  orderDetails.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// =================================
+// Render Orders
+// =================================
+
+function renderOrders() {
+
+  if (!currentOrders.length) {
+
+    ordersList.innerHTML = `
+      <div class="empty">
+        <h2>📦</h2>
+        <h3>এখনো কোনো অর্ডার নেই</h3>
+        <p>আপনার অর্ডার এখানে দেখা যাবে।</p>
+      </div>
+    `;
+
+    orderDetails.style.display = "none";
+    return;
+  }
+
+  ordersList.innerHTML = currentOrders.map((order, index) => `
+
+    <div class="order-card">
+
+      <h3>📦 অর্ডার #${index + 1}</h3>
+
+      <p>
+        <b>অর্ডার আইডি:</b> ${safe(order.id)}
+      </p>
+
+      <p>
+        <b>মোট টাকা:</b> ৳${getTotal(order)}
+      </p>
+
+      <p>
+        <b>তারিখ:</b> ${safe(dateText(order.createdAt))}
+      </p>
+
+      <p>
+        <span class="status">
+          ${statusText(getStatus(order))}
+        </span>
+      </p>
+
+      <button
+        class="details-btn"
+        data-order="${safe(order.id)}">
+
+        বিস্তারিত দেখুন
+
+      </button>
+
+    </div>
+
+  `).join("");
+
+  ordersList.querySelectorAll("[data-order]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const order = currentOrders.find(
+        item => item.id === button.dataset.order
+      );
+
+      if (order) showDetails(order);
+
+    });
+
+  });
+
+  // Keep opened details updated when Admin changes status
+
+  if (selectedOrderId) {
+
+    const updatedOrder = currentOrders.find(
+      item => item.id === selectedOrderId
+    );
+
+    if (updatedOrder) {
+      showDetails(updatedOrder);
+    }
+
+  }
+}
+
+// =================================
+// Realtime Order Listener
+// =================================
+
+let unsubscribeOrders = null;
+
+onAuthStateChanged(auth, user => {
+
+  if (unsubscribeOrders) {
+    unsubscribeOrders();
+    unsubscribeOrders = null;
+  }
+
+  selectedOrderId = null;
+  orderDetails.style.display = "none";
+
+  if (!user) {
+
+    ordersList.innerHTML = `
+      <div class="empty">
+        <h3>প্রথমে Login করুন</h3>
+        <button class="details-btn" id="loginBtn">
+          Login করতে Home-এ যান
+        </button>
+      </div>
+    `;
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      location.href = "index.html";
+    });
+
+    return;
+  }
+
+  ordersList.innerHTML = `
+    <div class="empty">অর্ডার লোড হচ্ছে...</div>
+  `;
+
+  const ordersQuery = query(
+    collection(db, "orders"),
+    where("userId", "==", user.uid)
+  );
+
+  unsubscribeOrders = onSnapshot(
+
+    ordersQuery,
+
+    snapshot => {
+
+      currentOrders = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+
+      currentOrders.sort((a, b) => {
+
+        const dateA = a.createdAt?.toMillis?.() || 0;
+        const dateB = b.createdAt?.toMillis?.() || 0;
+
+        return dateB - dateA;
+
+      });
+
+      renderOrders();
+
+    },
+
+    error => {
+
+      console.error("Order Error:", error);
+
+      ordersList.innerHTML = `
+        <div class="empty">
+          <h3>❌ অর্ডার লোড করা যায়নি</h3>
+          <p>${safe(error.message)}</p>
+        </div>
+      `;
+
+    }
+
+  );
+
+});
+
+</script>
+
+</body>
+</html>
